@@ -1,0 +1,69 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>ITCV | Martha A. Herrera</title>
+
+<script>
+    window.RufflePlayer = window.RufflePlayer || {};
+
+    window.RufflePlayer.config = {
+        openUrlMode: "allow",
+        allowNetworking: "all"
+    };
+</script>
+
+    <script src="./ruffle/ruffle.js"></script>
+
+    <style>
+        body {
+            margin: 0;
+            padding: 30px 15px;
+            background: #f2f2f2;
+            font-family: Arial, sans-serif;
+            text-align: center;
+        }
+
+        h1 {
+            font-size: 20px;
+            font-weight: normal;
+            color: #333;
+        }
+
+        #flash-container {
+            width: 100%;
+            max-width: 780px;
+            aspect-ratio: 780 / 500;
+            margin: 20px auto;
+            background: #000;
+        }
+
+        ruffle-player {
+            width: 100%;
+            height: 100%;
+        }
+    </style>
+</head>
+
+<body>
+
+    <h1></h1>
+
+    <div id="flash-container"></div>
+
+    <script>
+        window.addEventListener("load", function () {
+            const ruffle = window.RufflePlayer.newest();
+            const player = ruffle.createPlayer();
+
+            document.getElementById("flash-container")
+                .appendChild(player);
+
+            player.load("./mysite.swf");
+        });
+    </script>
+
+</body>
+</html>
